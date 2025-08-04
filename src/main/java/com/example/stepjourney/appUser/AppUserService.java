@@ -26,9 +26,11 @@ public class AppUserService implements UserDetailsService {
 
     public OauthAppUserEntity registerNewUser(GooglePrincipal googlePrincipal) {
         OauthAppUserEntity userFromGooglePrincipal = OauthAppUserEntity.createUserFromGooglePrincipal(googlePrincipal);
+        LinkedList<UserRole> roles = new LinkedList<>();
         UserRole userRole = userRoleRepository.findByRoleNameIgnoreCase("user")
                 .orElseThrow(() -> new NoSuchElementException("No user role found"));
-        userFromGooglePrincipal.setUserRoles(List.of(userRole));
+        roles.add(userRole);
+        userFromGooglePrincipal.setUserRoles(roles);
         return appUserRepository.save(userFromGooglePrincipal);
     }
 

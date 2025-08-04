@@ -35,7 +35,6 @@ public class SecurityConfig {
     private final OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
     public final static String USER_AUTHORITY = "user";
     public final static String ADMIN_AUTHORITY = "admin";
-    public final static String SUPERVISOR_AUTHORITY = "supervisor";
 
 
     @Bean
@@ -58,6 +57,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/oauth2/**").permitAll()
+                        .requestMatchers("/auth/**").permitAll()
                         .requestMatchers((API_VERSION + "/test/anon")).permitAll()
                         .requestMatchers((API_VERSION + "/health/**")).permitAll()
                         .anyRequest().denyAll()
