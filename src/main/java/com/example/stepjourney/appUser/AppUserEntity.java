@@ -13,7 +13,7 @@ import java.util.LinkedHashSet;
 @Data
 @ToString
 @EqualsAndHashCode(exclude = {"userRoles"})
-public class OauthAppUserEntity {
+public class AppUserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long appUserId;
@@ -21,19 +21,35 @@ public class OauthAppUserEntity {
     private String lastName;
     @Column(unique = true)
     private String userEmail;
+    private String password;
     private String imageUrl;
     @ManyToMany(fetch = FetchType.EAGER)
     private Collection<UserRole> userRoles = new LinkedHashSet<>();
     private boolean isRegistrationFinished;
     private boolean isActive;
 
-    public static OauthAppUserEntity createUserFromGooglePrincipal(GooglePrincipal googlePrincipal) {
-        return new OauthAppUserEntity(
+    public static AppUserEntity createUserFromGooglePrincipal(GooglePrincipal googlePrincipal) {
+        return new AppUserEntity(
                 null,
                 googlePrincipal.getFirstName(),
                 googlePrincipal.getLastName(),
                 googlePrincipal.getEmail(),
+                null,
                 googlePrincipal.getPictureUrl(),
+                new LinkedHashSet<>(),
+                false,
+                false
+        );
+    }
+
+    public static AppUserEntity createUserFromCredentials(AppUserRegisterDto dto) {
+        return new AppUserEntity(
+                null,
+                dto.getFirstName(),
+                dto.getLastName(),
+                dto.getUserEmail(),
+                null,
+                null,
                 new LinkedHashSet<>(),
                 false,
                 false

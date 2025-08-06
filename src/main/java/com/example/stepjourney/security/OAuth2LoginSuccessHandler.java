@@ -1,6 +1,6 @@
 package com.example.stepjourney.security;
 
-import com.example.stepjourney.appUser.OauthAppUserEntity;
+import com.example.stepjourney.appUser.AppUserEntity;
 import com.example.stepjourney.appUser.AppUserRepository;
 import com.example.stepjourney.appUser.AppUserService;
 import jakarta.annotation.PostConstruct;
@@ -51,15 +51,15 @@ public class OAuth2LoginSuccessHandler extends SavedRequestAwareAuthenticationSu
 //            return;
 //        }
 
-        OauthAppUserEntity oauthAppUserEntity;
-        Optional<OauthAppUserEntity> userInDataBase = userRepository.findByUserEmailIgnoreCase(googlePrincipal.getEmail());
+        AppUserEntity appUserEntity;
+        Optional<AppUserEntity> userInDataBase = userRepository.findByUserEmailIgnoreCase(googlePrincipal.getEmail());
 
-        oauthAppUserEntity = userInDataBase.orElseGet(() -> appUserService.registerNewUser(googlePrincipal));
+        appUserEntity = userInDataBase.orElseGet(() -> appUserService.registerNewUserByGoogleOauth(googlePrincipal));
 
-        oauthAppUserEntity.setImageUrl(googlePrincipal.getPictureUrl());
-        userRepository.save(oauthAppUserEntity);
+        appUserEntity.setImageUrl(googlePrincipal.getPictureUrl());
+        userRepository.save(appUserEntity);
 
-        String jwtToken = jwtService.generateToken(oauthAppUserEntity);
+        String jwtToken = jwtService.generateToken(appUserEntity);
 
         String authenticatedRedirectionUrl = AUTHENTICATED_REDIRECTION + "?token=" + jwtToken;
         getRedirectStrategy().sendRedirect(request, response, authenticatedRedirectionUrl);

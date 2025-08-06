@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 public class UserDetailsAdapter implements UserDetails {
-    private final OauthAppUserEntity appUser;
+    private final AppUserEntity appUser;
 
-    public UserDetailsAdapter(OauthAppUserEntity appUser) {
+    public UserDetailsAdapter(AppUserEntity appUser) {
         this.appUser = appUser;
     }
 

@@ -59,6 +59,7 @@ public class SecurityConfig {
                         .requestMatchers("/oauth2/**").permitAll()
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers((API_VERSION + "/test/anon")).permitAll()
+                        .requestMatchers((API_VERSION + "/test/user")).hasAuthority(USER_AUTHORITY)
                         .requestMatchers((API_VERSION + "/health/**")).permitAll()
                         .anyRequest().denyAll()
                 )

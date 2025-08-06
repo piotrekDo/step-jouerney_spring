@@ -1,6 +1,6 @@
 package com.example.stepjourney.security;
 
-import com.example.stepjourney.appUser.OauthAppUserEntity;
+import com.example.stepjourney.appUser.AppUserEntity;
 import com.example.stepjourney.appUser.UserDetailsAdapter;
 import com.example.stepjourney.appUser.UserRole;
 import io.jsonwebtoken.Claims;
@@ -32,7 +32,7 @@ public class JwtService {
         return extractClaim(token, Claims::getSubject);
     }
 
-    String generateToken(OauthAppUserEntity appUser) {
+    String generateToken(AppUserEntity appUser) {
         UserDetailsAdapter userDetails = new UserDetailsAdapter(appUser);
         Long appUserId = appUser.getAppUserId();
         List<String> authorities = appUser.getUserRoles().stream().map(UserRole::getRoleName).toList();
@@ -40,7 +40,8 @@ public class JwtService {
                         "roles", authorities,
                         "userId", appUserId,
                         "active", appUser.isActive(),
-                        "imageUrl", appUser.getImageUrl()),
+                        "name", appUser.getFirstName(),
+                        "imageUrl", appUser.getImageUrl() != null ? appUser.getImageUrl(): ""),
                 userDetails);
     }
 

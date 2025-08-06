@@ -14,4 +14,9 @@ public class TestController {
     String testAnon() {
         return "Hello";
     }
+
+    @GetMapping("/user")
+    String tesUser() {
+        return "Hello User";
+    }
 }

@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface AppUserRepository extends JpaRepository<OauthAppUserEntity, Long> {
-    Optional<OauthAppUserEntity> findByUserEmailIgnoreCase(String userEmail);
+public interface AppUserRepository extends JpaRepository<AppUserEntity, Long> {
+    Optional<AppUserEntity> findByUserEmailIgnoreCase(String userEmail);
 
-    List<OauthAppUserEntity> findAllByUserRolesContaining(UserRole role);
+    List<AppUserEntity> findAllByUserRolesContaining(UserRole role);
 
 }
